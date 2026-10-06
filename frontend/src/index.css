@@ -72,6 +72,12 @@ body {
     background: #fff;
   }
 
+  .nav-dropdown {
+    max-width: calc(100vw - 32px);
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
   .badge {
     @apply absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-black px-1 text-[10px] font-bold text-white;
   }
@@ -181,6 +187,63 @@ html.dark .shadow-xl {
 
 .horizontal-scroll > * {
   scroll-snap-align: start;
+}
+
+@media (max-width: 639px) {
+  .announcement-bar {
+    min-height: 25px;
+    padding: 0 16px;
+    font-size: 8px;
+    text-align: center;
+  }
+
+  .site-header .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .site-header .brand-icon,
+  .site-header .icon-button {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .site-header .font-display {
+    font-size: 23px;
+  }
+
+  .nav-dropdown {
+    max-width: calc(100vw - 24px);
+  }
+
+  .hero-pattern .container {
+    min-height: 0;
+    gap: 28px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .hero-pattern h1 {
+    font-size: clamp(2.65rem, 13vw, 4.5rem);
+  }
+
+  .hero-pattern .max-w-md {
+    max-width: 100%;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .hero-pattern .max-h-\[340px\] {
+    max-height: 280px;
+  }
+
+  .hero-pattern .min-h-\[260px\] {
+    min-height: 220px;
+  }
+
+  .hero-pattern .relative.z-10 {
+    box-shadow: 8px 8px 0 #111;
+  }
 }
 
 .filter-toggle {
