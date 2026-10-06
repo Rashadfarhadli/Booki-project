@@ -369,7 +369,11 @@ html.dark .shadow-xl {
   scroll-snap-align: start;
 }
 
-.footer-book-scroll {
+.homepage-book-card img {
+  background: #f1f1f1;
+}
+
+.affordable-book-scroll {
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -377,20 +381,12 @@ html.dark .shadow-xl {
   -webkit-overflow-scrolling: touch;
 }
 
-.footer-book-scroll::-webkit-scrollbar {
+.affordable-book-scroll::-webkit-scrollbar {
   display: none;
 }
 
-.footer-book-card {
+.homepage-book-card {
   scroll-snap-align: start;
-}
-
-.footer-book-card img {
-  background: #f1f1f1;
-}
-
-.homepage-book-card img {
-  background: #f1f1f1;
 }
 
 html.dark .homepage-book-card {
