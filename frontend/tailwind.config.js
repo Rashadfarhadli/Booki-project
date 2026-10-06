@@ -11,7 +11,7 @@ export default {
       },
       fontFamily: {
         sans: ['Roboto Condensed', 'Arial', 'sans-serif'],
-        display: ['Bodoni Moda', 'Georgia', 'serif']
+        display: ['Roboto Condensed', 'Arial', 'sans-serif']
       }
     }
   },
