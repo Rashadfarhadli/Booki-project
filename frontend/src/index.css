@@ -134,6 +134,22 @@ body {
   background-image: linear-gradient(135deg, #ffffff 0%, #f7f7f7 100%);
 }
 
+.recommendation-field {
+  min-height: 48px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: #fafafa;
+  padding: 0 12px;
+  color: #000000;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.recommendation-field:focus {
+  border-color: #000000;
+  box-shadow: 0 0 0 4px rgba(128, 128, 128, .12);
+}
+
 html.dark {
   color-scheme: dark;
   background: #121212;
@@ -223,6 +239,21 @@ html.dark .hero-pattern {
 
 html.dark .bg-cream\/90 {
   background-color: rgba(18, 18, 18, .9);
+}
+
+html.dark .recommendation-section {
+  background-color: #1f1f1f;
+}
+
+html.dark .recommendation-field {
+  border-color: #3a3a3a;
+  background: #171717;
+  color: #ffffff;
+}
+
+html.dark .recommendation-field:focus {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .08);
 }
 
 html.dark .button-outline {
