@@ -20,7 +20,7 @@ function Field({ label, ...props }) {
   return <label className="grid gap-1.5 text-sm font-semibold">{label}<input className={inputClass} {...props} /></label>;
 }
 function Panel({ title, children, action }) {
-  return <section className="rounded-2xl bg-white p-5 shadow-sm dark:bg-[#1f1f1f] md:p-7"><div className="mb-5 flex items-center justify-between gap-3"><h2 className="font-display text-2xl font-bold">{title}</h2>{action}</div>{children}</section>;
+  return <section className="admin-panel rounded-2xl bg-white p-5 shadow-sm dark:bg-[#1f1f1f] md:p-7"><div className="mb-6 flex items-center justify-between gap-3"><h2 className="font-display text-2xl font-bold">{title}</h2>{action}</div>{children}</section>;
 }
 function ConfirmButton({ onClick, children = 'Sil', disabled = false }) {
   const confirm = async () => {
@@ -112,9 +112,9 @@ export default function AdminPage() {
     catch (error) { toast.error(error.response?.data?.message || 'Status yenilənmədi.'); }
   };
 
-  return <main className="container py-12">
+  return <main className="admin-page container py-12">
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow">Booki idarəetməsi</p><h1 className="page-title">Admin paneli</h1></div><button className="button-outline" onClick={load} disabled={loading}><RefreshCw size={16} className={loading ? 'animate-spin' : ''} /> Yenilə</button></div>
-    <div className="mb-8 flex gap-2 overflow-x-auto border-b border-slate-200 dark:border-[#3a3a3a]">{tabs.map(([key, label]) => <button key={key} onClick={() => setTab(key)} className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-bold ${tab === key ? 'border-black' : 'border-transparent text-[#808080]'}`}>{label}</button>)}</div>
+    <div className="admin-tabs mb-8 flex gap-2 overflow-x-auto border-b border-slate-200 dark:border-[#3a3a3a]">{tabs.map(([key, label]) => <button key={key} onClick={() => setTab(key)} className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-bold ${tab === key ? 'border-black' : 'border-transparent text-[#808080]'}`}>{label}</button>)}</div>
     {tab === 'dashboard' && <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"><Stat label="Kitablar" value={stats.books} /><Stat label="Kateqoriyalar" value={stats.categories} /><Stat label="İstifadəçilər" value={stats.users} /><Stat label="Sifarişlər" value={stats.orders} /><Panel title="Ümumi gəlir"><p className="font-display text-4xl font-bold">{stats.revenue.toFixed(2)} ₼</p><p className="mt-2 text-sm text-[#808080]">Ləğv edilmiş sifarişlər hesablanmır.</p></Panel></div>}
     {tab === 'books' && <Books books={books} categories={categories} onAdd={() => setBookForm({ ...emptyBook })} onEdit={setBookForm} onDelete={(id) => remove(`/books/${id}`, 'Kitab silindi.')} />}
     {tab === 'categories' && <Categories categories={categories} onAdd={() => setCategoryForm({ ...emptyCategory })} onEdit={setCategoryForm} onDelete={(id) => remove(`/categories/${id}`, 'Kateqoriya silindi.')} />}
@@ -126,7 +126,7 @@ export default function AdminPage() {
   </main>;
 }
 
-function Stat({ label, value }) { return <div className="rounded-2xl bg-white p-6 shadow-sm dark:bg-[#1f1f1f]"><p className="text-sm text-[#808080]">{label}</p><p className="mt-2 font-display text-4xl font-bold">{value}</p></div>; }
+function Stat({ label, value }) { return <div className="admin-stat rounded-2xl bg-white p-6 shadow-sm dark:bg-[#1f1f1f]"><p className="text-sm text-[#808080]">{label}</p><p className="mt-2 font-display text-4xl font-bold">{value}</p></div>; }
 function Books({ books, categories, onAdd, onEdit, onDelete }) {
   const [query, setQuery] = useState('');
   const normalizedQuery = query.trim().toLocaleLowerCase('az-AZ');

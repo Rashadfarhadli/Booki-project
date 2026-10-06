@@ -403,9 +403,100 @@ html.dark .shadow-xl {
   scroll-snap-align: start;
 }
 
+.admin-page {
+  max-width: 1380px;
+}
+
+.admin-page .page-title {
+  letter-spacing: -.03em;
+}
+
+.admin-page .button,
+.admin-page .button-outline {
+  min-height: 44px;
+}
+
+.admin-tabs {
+  gap: .35rem;
+  padding: .35rem .35rem 0;
+  background: #f3f3f3;
+  border: 0;
+}
+
+.admin-tabs button {
+  border: 0;
+  padding: .8rem 1.1rem;
+  color: #777777;
+  transition: background-color .2s, color .2s;
+}
+
+.admin-tabs button:hover {
+  color: #000000;
+  background: #ffffff;
+}
+
+.admin-tabs button.border-black {
+  background: #000000;
+  color: #ffffff;
+}
+
+.admin-panel,
+.admin-stat {
+  border: 1px solid #e8e8e8;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .05);
+}
+
+.admin-stat {
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-stat::after {
+  position: absolute;
+  right: -1.5rem;
+  bottom: -2rem;
+  width: 5rem;
+  height: 5rem;
+  border: 1px solid #f2363d;
+  border-radius: 50%;
+  content: '';
+}
+
+.admin-page table tbody tr {
+  transition: background-color .2s;
+}
+
+.admin-page table tbody tr:hover {
+  background: #fafafa;
+}
+
 html.dark .homepage-book-card {
   border-color: #3a3a3a;
   background: #1f1f1f;
+}
+
+html.dark .admin-tabs {
+  background: #1f1f1f;
+}
+
+html.dark .admin-tabs button:hover {
+  color: #ffffff;
+  background: #2a2a2a;
+}
+
+html.dark .admin-tabs button.border-black {
+  background: #ffffff;
+  color: #000000;
+}
+
+html.dark .admin-panel,
+html.dark .admin-stat {
+  border-color: #3a3a3a;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .2);
+}
+
+html.dark .admin-page table tbody tr:hover {
+  background: #2a2a2a;
 }
 
 html.dark .homepage-book-card:hover {
