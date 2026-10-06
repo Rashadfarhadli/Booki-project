@@ -19,9 +19,10 @@ function getTransporter() {
 }
 
 async function sendVerificationEmail(user, token) {
-  const clientUrl = (process.env.CLIENT_URL
-    || (process.env.NODE_ENV === 'production' ? 'https://booki-project-ib87.vercel.app' : 'http://localhost:5173')
-  ).replace(/\/+$/, '');
+  const configuredClientUrl = (process.env.CLIENT_URL || '').trim().replace(/\/+$/, '');
+  const clientUrl = process.env.NODE_ENV === 'production'
+    ? 'https://booki-project-ib87.vercel.app'
+    : (configuredClientUrl || 'http://localhost:5173');
   const link = `${clientUrl}/verify-email?token=${encodeURIComponent(token)}`;
   const from = process.env.EMAIL_FROM || process.env.EMAIL_USER;
   await getTransporter().sendMail({
