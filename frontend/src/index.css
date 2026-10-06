@@ -102,6 +102,23 @@ body {
     color: #f2363d;
   }
 
+  .brand-i {
+    position: relative;
+    display: inline-block;
+  }
+
+  .brand-i::before {
+    position: absolute;
+    top: .04em;
+    left: 50%;
+    width: .14em;
+    height: .14em;
+    border-radius: 50%;
+    background: #f2363d;
+    content: '';
+    transform: translateX(-50%);
+  }
+
   .category-nav {
     background: #fff;
   }
@@ -113,7 +130,7 @@ body {
   }
 
   .badge {
-    @apply absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-black px-1 text-[10px] font-bold text-white;
+    @apply absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#f2363d] px-1 text-[10px] font-bold text-white;
   }
 
   .eyebrow {
