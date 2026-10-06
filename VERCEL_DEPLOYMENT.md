@@ -4,6 +4,12 @@ Frontend və backend iki ayrı Vercel layihəsi kimi deploy edilməlidir. Bu yan
 React Router route-larında yaranan 404 problemini aradan qaldırır və deploy
 ayarlarını sadələşdirir.
 
+Əgər artıq yaratdığınız `booki-project` Vercel layihəsində Root Directory
+repository root (`./`) olaraq qalırsa, root `vercel.json` da işləyəcək. Bu
+halda aşağıdakı dəyişiklikləri GitHub-a göndərdikdən sonra həmin deployment-i
+**Redeploy** edin. Tövsiyə olunan variant isə aşağıdakı iki ayrı layihə
+quruluşudur.
+
 ## Fayl strukturu
 
 ```text
