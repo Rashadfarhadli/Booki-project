@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Check, Pencil, Plus, RefreshCw, Trash2, X } from 'lucide-react';
 import toast from 'react-hot-toast';
+import Swal from 'sweetalert2';
 import api from '../api/axios';
 import { translateMessage } from '../utils/messages';
 
@@ -22,7 +23,21 @@ function Panel({ title, children, action }) {
   return <section className="rounded-2xl bg-white p-5 shadow-sm dark:bg-[#1f1f1f] md:p-7"><div className="mb-5 flex items-center justify-between gap-3"><h2 className="font-display text-2xl font-bold">{title}</h2>{action}</div>{children}</section>;
 }
 function ConfirmButton({ onClick, children = 'Sil', disabled = false }) {
-  return <button type="button" disabled={disabled} onClick={() => { if (window.confirm('Bu əməliyyatı təsdiqləyirsiniz?')) onClick(); }} className="icon-button !text-[#808080] hover:!text-black disabled:opacity-40" title={children}><Trash2 size={17} /></button>;
+  const confirm = async () => {
+    const result = await Swal.fire({
+      title: 'Əminsiniz?',
+      text: 'Bu əməliyyat geri qaytarıla bilməz.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Bəli, sil',
+      cancelButtonText: 'Ləğv et',
+      reverseButtons: true,
+      buttonsStyling: false,
+      customClass: { confirmButton: 'button', cancelButton: 'button-outline' }
+    });
+    if (result.isConfirmed) onClick();
+  };
+  return <button type="button" disabled={disabled} onClick={confirm} className="icon-button !text-[#808080] hover:!text-black disabled:opacity-40" title={children}><Trash2 size={17} /></button>;
 }
 
 export default function AdminPage() {

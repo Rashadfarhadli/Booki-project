@@ -4,18 +4,26 @@ function getTransporter() {
   if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
     throw Object.assign(new Error('Email service is not configured'), { statusCode: 503 });
   }
+  const port = Number(process.env.EMAIL_PORT || 587);
   return nodemailer.createTransport({
     host: process.env.EMAIL_HOST || 'smtp.gmail.com',
-    port: Number(process.env.EMAIL_PORT || 587),
-    secure: Number(process.env.EMAIL_PORT || 587) === 465,
-    auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS }
+    port,
+    secure: port === 465,
+    requireTLS: port !== 465,
+    auth: { user: process.env.EMAIL_USER.trim(), pass: process.env.EMAIL_PASS.trim() },
+    tls: { minVersion: 'TLSv1.2' },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000
   });
 }
 
 async function sendVerificationEmail(user, token) {
   const link = `${process.env.CLIENT_URL || 'http://localhost:5173'}/verify-email?token=${encodeURIComponent(token)}`;
+  const from = process.env.EMAIL_FROM || process.env.EMAIL_USER;
   await getTransporter().sendMail({
-    from: `"BookStore" <${process.env.EMAIL_USER}>`,
+    from: `"Booki" <${from}>`,
+    replyTo: process.env.EMAIL_REPLY_TO || process.env.EMAIL_USER,
     to: user.email,
     subject: 'Verify your BookStore email',
     text: `Verify your email by visiting: ${link}`,
