@@ -1,0 +1,339 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #000000;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  background: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+@layer components {
+  .container {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .button {
+    @apply inline-flex items-center gap-2 rounded-xl bg-black px-5 py-3 font-semibold text-white transition hover:bg-[#808080] focus:outline-none focus:ring-4 focus:ring-[#808080]/30 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .button-outline {
+    @apply inline-flex items-center gap-2 rounded-xl border border-black px-5 py-3 font-semibold text-black transition hover:bg-black hover:text-white;
+  }
+
+  .icon-button {
+    @apply grid min-h-10 min-w-10 place-items-center rounded-xl text-[#808080] transition hover:bg-white hover:text-black;
+  }
+
+  .badge {
+    @apply absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-black px-1 text-[10px] font-bold text-white;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[.22em] text-[#808080];
+  }
+
+  .page-title {
+    @apply mt-2 font-display text-5xl font-bold leading-tight md:text-6xl;
+  }
+
+  .loader {
+    @apply h-10 w-10 animate-spin rounded-full border-4 border-[#808080]/30 border-t-black;
+  }
+}
+
+.hero-pattern {
+  background-color: #ffffff;
+  background-image: radial-gradient(circle at 80% 20%, rgba(0, 0, 0, .06), transparent 30%), linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+}
+
+html.dark {
+  color-scheme: dark;
+  background: #121212;
+}
+
+html.dark body {
+  color: #ffffff;
+  background: #121212;
+}
+
+html.dark .bg-white,
+html.dark .bg-cream {
+  background-color: #1f1f1f;
+}
+
+html.dark .bg-slate-100 {
+  background-color: #2a2a2a;
+}
+
+html.dark .text-black,
+html.dark .text-ink,
+html.dark .text-slate-800,
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #ffffff;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #b0b0b0;
+}
+
+html.dark .border-slate-200,
+html.dark .border-slate-200\/70 {
+  border-color: #3a3a3a;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  color: #ffffff;
+  background-color: #1f1f1f;
+  border-color: #3a3a3a;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #808080;
+}
+
+html.dark .hero-pattern {
+  background-color: #121212;
+  background-image: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, .08), transparent 30%), linear-gradient(135deg, #121212 0%, #1f1f1f 100%);
+}
+
+html.dark .bg-cream\/90 {
+  background-color: rgba(18, 18, 18, .9);
+}
+
+html.dark .button-outline {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+html.dark .button-outline:hover {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+html.dark .hover\:bg-white:hover {
+  background-color: #2a2a2a;
+}
+
+html.dark .shadow-sm,
+html.dark .shadow-xl {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+
+.horizontal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #808080 transparent;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.horizontal-scroll > * {
+  scroll-snap-align: start;
+}
+
+.filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #d8d8d8;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 10px 13px;
+  color: #000000;
+  font-size: 13px;
+  font-weight: 700;
+  transition: border-color .2s, background-color .2s, transform .2s;
+}
+
+.filter-toggle:hover,
+.filter-toggle[aria-expanded="true"] {
+  border-color: #000000;
+  background: #f5f5f5;
+}
+
+.filter-toggle:active {
+  transform: scale(.98);
+}
+
+.filter-toggle-chevron {
+  color: #808080;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.catalog-menu {
+  padding-top: 4px;
+}
+
+.catalog-menu .search-field,
+.catalog-menu .select-field {
+  min-height: 48px;
+  border: 0;
+  border-bottom: 1px solid #d8d8d8;
+  border-radius: 0;
+  background: transparent;
+  padding: 0 2px 0 0;
+  box-shadow: none;
+}
+
+.catalog-menu .search-field:focus-within,
+.catalog-menu .select-field:focus-within {
+  border-color: #000000;
+  background: transparent;
+  box-shadow: none;
+}
+
+.search-field,
+.select-field {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  background: #fafafa;
+  padding: 0 16px;
+  color: #808080;
+  transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+
+.search-field:focus-within,
+.select-field:focus-within {
+  border-color: #000000;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(128, 128, 128, .12);
+}
+
+.search-field input,
+.select-field select {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #000000;
+}
+
+.select-field {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+}
+
+.select-field span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.select-field select {
+  width: 100%;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.favorite-button {
+  color: #808080;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .12);
+  transition: color .2s, background-color .2s, transform .2s, box-shadow .2s;
+}
+
+.favorite-button:hover {
+  color: #000000;
+  background: #ffffff;
+  transform: scale(1.08);
+}
+
+.favorite-button.is-active {
+  color: #ffffff;
+  background: #000000;
+}
+
+html.dark .filter-toggle {
+  border-color: #3a3a3a;
+  background: #1f1f1f;
+  color: #ffffff;
+}
+
+html.dark .filter-toggle:hover,
+html.dark .filter-toggle[aria-expanded="true"] {
+  border-color: #ffffff;
+  background: #2a2a2a;
+}
+
+html.dark .catalog-menu {
+  background: transparent;
+}
+
+html.dark .catalog-menu .search-field,
+html.dark .catalog-menu .select-field {
+  border-bottom-color: #4a4a4a;
+  background: transparent;
+}
+
+html.dark .catalog-menu .search-field:focus-within,
+html.dark .catalog-menu .select-field:focus-within {
+  border-bottom-color: #ffffff;
+  background: transparent;
+}
+
+html.dark .search-field,
+html.dark .select-field {
+  border-color: #3a3a3a;
+  background: #171717;
+}
+
+html.dark .search-field:focus-within,
+html.dark .select-field:focus-within {
+  border-color: #ffffff;
+  background: #222222;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .08);
+}
+
+html.dark .search-field input,
+html.dark .select-field select {
+  color: #ffffff;
+}
+
+html.dark .favorite-button {
+  color: #d0d0d0;
+  background: rgba(42, 42, 42, .96);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .4);
+}
+
+html.dark .favorite-button:hover {
+  color: #ffffff;
+  background: #3a3a3a;
+}
+
+html.dark .favorite-button.is-active {
+  color: #000000;
+  background: #ffffff;
+}
