@@ -9,5 +9,5 @@ const common = [
   objectId
 ];
 const create = common;
-const update = [body('title').optional().trim().notEmpty(), body('author').optional().trim().notEmpty(), body('description').optional().trim().notEmpty(), body('price').optional().isFloat({ min: 0 }), body('discountPrice').optional().isFloat({ min: 0 }), body('stock').optional().isInt({ min: 0 }), body('category').optional().isMongoId()];
+const update = [body('title').optional().trim().notEmpty(), body('author').optional().trim().notEmpty(), body('description').optional().trim().notEmpty(), body('price').optional().isFloat({ min: 0 }), body('discountPrice').optional({ nullable: true }).isFloat({ min: 0 }), body('stock').optional().isInt({ min: 0 }), body('category').optional().isMongoId()];
 module.exports = { create, update };

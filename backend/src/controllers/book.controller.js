@@ -47,7 +47,12 @@ async function createBook(req, res) {
 }
 
 async function updateBook(req, res) {
-  const book = await Book.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+  const updates = { ...req.body };
+  if (updates.discountPrice === null) {
+    delete updates.discountPrice;
+    updates.$unset = { discountPrice: 1 };
+  }
+  const book = await Book.findByIdAndUpdate(req.params.id, updates, { new: true, runValidators: true });
   if (!book) return res.status(404).json({ success: false, message: 'Book not found' });
   res.json({ success: true, message: 'Book updated successfully', data: book });
 }
