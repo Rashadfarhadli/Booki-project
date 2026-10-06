@@ -134,6 +134,48 @@ body {
   background-image: linear-gradient(135deg, #ffffff 0%, #f7f7f7 100%);
 }
 
+.hero-avatar {
+  min-height: 330px;
+  display: grid;
+  place-items: center;
+}
+
+.hero-avatar-circle {
+  position: absolute;
+  width: min(78%, 300px);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: #d4d4d4;
+}
+
+.hero-avatar-frame {
+  position: relative;
+  z-index: 1;
+  width: min(88%, 350px);
+  padding: 18px 18px 0;
+}
+
+.hero-avatar-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-avatar-label {
+  position: absolute;
+  right: 4%;
+  bottom: 4%;
+  z-index: 2;
+  padding: 9px 13px;
+  background: #111;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transform: rotate(-5deg);
+}
+
 .recommendation-field {
   min-height: 48px;
   border: 1px solid #e5e5e5;
@@ -539,6 +581,19 @@ html.dark .homepage-book-card strong {
     gap: 28px;
     padding-top: 48px;
     padding-bottom: 48px;
+  }
+
+  .hero-avatar {
+    min-height: 250px;
+  }
+
+  .hero-avatar-frame {
+    width: min(82%, 300px);
+  }
+
+  .hero-avatar-label {
+    right: 7%;
+    bottom: 0;
   }
 
   .hero-pattern h1 {
