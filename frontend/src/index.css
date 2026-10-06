@@ -150,6 +150,89 @@ body {
   box-shadow: 0 0 0 4px rgba(128, 128, 128, .12);
 }
 
+.recommendation-section {
+  position: relative;
+  background: #111111;
+  border-radius: 0;
+  box-shadow: 12px 12px 0 #f2363d;
+}
+
+.recommendation-section > div:first-child {
+  position: relative;
+  align-self: center;
+  color: #ffffff;
+  padding: 1.25rem;
+}
+
+.recommendation-section > div:first-child::before {
+  position: absolute;
+  top: -2.5rem;
+  left: -1rem;
+  width: 7rem;
+  height: 7rem;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 50%;
+  content: '';
+}
+
+.recommendation-section > div:first-child > * {
+  position: relative;
+}
+
+.recommendation-section > div:first-child .text-slate-600 {
+  color: #b8b8b8;
+}
+
+.recommendation-section > div:last-child {
+  border-radius: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+}
+
+.recommendation-section .recommendation-result {
+  border-color: #e5e5e5;
+  background: #fafafa;
+  padding: 1rem;
+}
+
+.recommendation-section .recommendation-result img {
+  border: 5px solid #ffffff;
+  box-shadow: 5px 5px 0 #f2363d;
+}
+
+html.dark .recommendation-section {
+  background-color: #000000;
+}
+
+html.dark .recommendation-section > div:last-child {
+  background-color: #1f1f1f;
+}
+
+html.dark .recommendation-section .recommendation-result {
+  border-color: #3a3a3a;
+  background: #171717;
+}
+
+html.dark .recommendation-section .recommendation-result img {
+  border-color: #2a2a2a;
+}
+
+@media (max-width: 639px) {
+  .recommendation-section {
+    box-shadow: 6px 6px 0 #f2363d;
+  }
+
+  .recommendation-section > div:first-child {
+    padding: .25rem;
+  }
+
+  .recommendation-section > div:first-child::before {
+    top: -1rem;
+    left: -1.5rem;
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
 html.dark {
   color-scheme: dark;
   background: #121212;
