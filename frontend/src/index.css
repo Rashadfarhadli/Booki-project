@@ -369,6 +369,26 @@ html.dark .shadow-xl {
   scroll-snap-align: start;
 }
 
+.footer-book-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.footer-book-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.footer-book-card {
+  scroll-snap-align: start;
+}
+
+.footer-book-card img {
+  background: #f1f1f1;
+}
+
 @media (max-width: 639px) {
   .announcement-bar {
     min-height: 25px;
