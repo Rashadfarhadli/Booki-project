@@ -373,6 +373,20 @@ html.dark .shadow-xl {
   background: #f1f1f1;
 }
 
+.discount-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  min-height: 28px;
+  padding: 0 7px;
+  background: #f2363d;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .affordable-book-scroll {
   overflow-x: auto;
   scrollbar-width: none;
