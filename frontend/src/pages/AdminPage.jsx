@@ -16,7 +16,7 @@ const emptyBook = { title: '', author: '', description: '', price: '', discountP
 const emptyCategory = { name: '', slug: '', description: '', image: '' };
 const emptyAdmin = { firstName: '', lastName: '', email: '', password: '', phone: '' };
 
-function Field({ label, props }) {
+function Field({ label, ...props }) {
   return <label className="grid gap-1.5 text-sm font-semibold">{label}<input className={inputClass} {...props} /></label>;
 }
 function Panel({ title, children, action }) {
