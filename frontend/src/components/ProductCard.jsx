@@ -7,7 +7,7 @@ import toast from 'react-hot-toast';
 import { getDiscountPercent } from '../utils/pricing';
 
 export default function ProductCard({ book, favorites, toggleFavorite }) {
-  const { items, addItem, removeItem } = useCart();
+  const { items, addItem } = useCart();
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const price = book.discountPrice ?? book.price;
@@ -19,8 +19,7 @@ export default function ProductCard({ book, favorites, toggleFavorite }) {
       return;
     }
     if (items.some((item) => item._id === book._id)) {
-      removeItem(book._id);
-      toast.success('Məhsul səbətdən çıxarıldı.');
+      toast.error('Bu məhsul artıq səbətdədir.');
       return;
     }
     addItem(book);
