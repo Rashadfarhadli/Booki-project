@@ -14,7 +14,7 @@ Hazırkı layihə domenləri:
 
 ```text
 Backend:  https://booki-project-oftz.vercel.app
-Frontend: https://booki-project-sq4p.vercel.app
+Frontend: https://booki-project-ib87.vercel.app
 ```
 
 Bu domenlər üçün istifadə ediləcək frontend API ünvanı:
@@ -22,6 +22,10 @@ Bu domenlər üçün istifadə ediləcək frontend API ünvanı:
 ```text
 VITE_API_URL=https://booki-project-oftz.vercel.app/api
 ```
+
+Backend artıq `*.vercel.app` preview domenlərini avtomatik qəbul edir. Buna
+görə frontend üçün yeni Vercel preview domeni yarandıqda backend kodunda
+yenidən CORS domeni əlavə etməyə ehtiyac yoxdur.
 
 Əgər artıq yaratdığınız `booki-project` Vercel layihəsində Root Directory
 repository root (`./`) olaraq qalırsa, root `vercel.json` da işləyəcək. Bu
@@ -61,7 +65,7 @@ EMAIL_USER=...
 EMAIL_PASS=...
 EMAIL_HOST=smtp.gmail.com
 EMAIL_PORT=587
-CLIENT_URL=https://booki-project-5jbo.vercel.app
+CLIENT_URL=https://booki-project-ib87.vercel.app
 NODE_ENV=production
 ```
 
