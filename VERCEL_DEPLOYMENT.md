@@ -61,7 +61,7 @@ EMAIL_USER=...
 EMAIL_PASS=...
 EMAIL_HOST=smtp.gmail.com
 EMAIL_PORT=587
-CLIENT_URL=https://booki-project-sq4p.vercel.app
+CLIENT_URL=https://booki-project-5jbo.vercel.app
 NODE_ENV=production
 ```
 
