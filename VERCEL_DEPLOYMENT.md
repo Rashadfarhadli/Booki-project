@@ -1,45 +1,87 @@
 # Booki-ni Vercel-də deploy etmək
 
-Layihə bir Vercel layihəsi kimi deploy edilir:
-
-- `frontend/` Vite tətbiqi olaraq `frontend/dist` qovluğuna build olunur.
-- `backend/src/server.js` Vercel Node.js Serverless Function kimi işləyir.
-- Frontend-in `/api/*` sorğuları backend-ə yönləndirilir.
+Frontend və backend iki ayrı Vercel layihəsi kimi deploy edilməlidir. Bu yanaşma
+React Router route-larında yaranan 404 problemini aradan qaldırır və deploy
+ayarlarını sadələşdirir.
 
 ## Fayl strukturu
 
 ```text
 Booki-project/
-├── vercel.json
 ├── backend/
+│   ├── vercel.json
 │   ├── package.json
 │   └── src/
 │       ├── app.js
 │       └── server.js
 └── frontend/
+    ├── vercel.json
     ├── package.json
     └── src/
 ```
 
-## 1. GitHub-a göndərmək
+## 1. Backend layihəsini deploy etmək
+
+Vercel-də repository-ni import edin və **Root Directory** olaraq `backend`
+qovluğunu seçin. `backend/vercel.json` avtomatik olaraq
+`src/server.js` faylını Node.js Serverless Function kimi işlədəcək.
+
+Backend layihəsinin Environment Variables bölməsinə bunları əlavə edin:
+
+```text
+MONGO_URI=...
+JWT_SECRET=...
+JWT_EXPIRES_IN=7d
+EMAIL_USER=...
+EMAIL_PASS=...
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+CLIENT_URL=https://FRONTEND-DOMENINIZ.vercel.app
+NODE_ENV=production
+```
+
+Backend deploy-dan sonra bu ünvan işləməlidir:
+
+```text
+https://BACKEND-DOMENINIZ.vercel.app/
+```
+
+`BookStore API is running` cavabını görməlisiniz.
+
+## 2. Frontend layihəsini deploy etmək
+
+Eyni GitHub repository-sini Vercel-də ikinci dəfə import edin. Bu dəfə
+**Root Directory** olaraq `frontend` qovluğunu seçin. **Framework Preset**
+`Vite`, **Build Command** `npm run build`, **Output Directory** isə `dist`
+olmalıdır.
+
+Frontend layihəsinin Environment Variables bölməsinə əlavə edin:
+
+```text
+VITE_API_URL=https://BACKEND-DOMENINIZ.vercel.app/api
+```
+
+`/api` dəyərini burada istifadə etməyin, çünki frontend və backend ayrı
+Vercel layihələridir. `/api` yalnız eyni domen altında reverse proxy
+qurulduqda işləyir.
+
+`frontend/vercel.json` React Router route-larını `index.html`-ə yönləndirir.
+Buna görə `/products`, `/login`, `/favorites` kimi səhifələr refresh ediləndə
+404 qaytarmamalıdır.
+
+Frontend deploy-dan sonra `CLIENT_URL` dəyişənində yazılan domenlə eyni olmalıdır.
+
+## 3. GitHub-a göndərmək
 
 `backend/.env` və digər real credentials GitHub-a göndərilməməlidir. Əvvəlcə:
 
 ```bash
-git add vercel.json VERCEL_DEPLOYMENT.md backend/src/app.js backend/src/server.js frontend/.env.example
+git add backend/vercel.json frontend/vercel.json VERCEL_DEPLOYMENT.md backend/src/app.js backend/src/server.js frontend/.env.example
 git commit -m "Configure Vercel deployment"
 git push
 ```
 
-## 2. Vercel-də layihə yaratmaq
-
-1. Vercel-də **Add New Project** seçin.
-2. GitHub-dan `Booki-project` repository-sini seçin.
-3. **Root Directory** olaraq repository root-unu (`./`) saxlayın.
-4. `vercel.json` avtomatik olaraq frontend build və `/api` routing konfiqurasiyasını tətbiq edəcək.
-5. **Deploy** düyməsinə klikləyin.
-
-## 3. Environment Variables
+## 4. Environment Variables
 
 Vercel layihəsində **Settings → Environment Variables** bölməsinə aşağıdakı dəyişənləri əlavə edin. `Production`, `Preview` və `Development` mühitlərindən lazım olanları seçin.
 
@@ -61,32 +103,24 @@ NODE_ENV=production
 
 ### Frontend dəyişəni
 
-Frontend və backend eyni Vercel domenində işlədiyi üçün:
-
-```text
-VITE_API_URL=/api
-```
-
-Vite dəyişənləri build zamanı oxunduğuna görə bu dəyişəni əlavə etdikdən sonra yeni deployment başladın.
-
-Əgər backend ayrıca Vercel domeninə deploy edilərsə, frontend-də bunun əvəzinə tam API ünvanını yazın:
-
 ```text
 VITE_API_URL=https://SIZIN-BACKEND-DOMENINIZ.vercel.app/api
 ```
 
-Bu halda backend-də `CLIENT_URL` frontend-in tam domeni olmalıdır.
+Vite dəyişənləri build zamanı oxunduğuna görə dəyişən əlavə edildikdən sonra
+frontend layihəsində **Redeploy** edin.
 
-## 4. Deploy-dan sonra yoxlama
+## 5. Deploy-dan sonra yoxlama
 
 Vercel domeninizdə bu ünvanı açın:
 
 ```text
-https://SIZIN-DOMENINIZ.vercel.app/
-https://SIZIN-DOMENINIZ.vercel.app/api
+https://FRONTEND-DOMENINIZ.vercel.app/
+https://FRONTEND-DOMENINIZ.vercel.app/products
+https://BACKEND-DOMENINIZ.vercel.app/
 ```
 
-İkinci ünvan `BookStore API is running` mesajını qaytarmalıdır.
+Üçüncü ünvan `BookStore API is running` mesajını qaytarmalıdır.
 
 Əgər `500` alırsınızsa, Vercel-də **Deployments → Functions → Logs** bölməsinə baxın. Ən çox rast gəlinən səbəblər `MONGO_URI`, `JWT_SECRET`, MongoDB Atlas Network Access və SMTP dəyişənlərinin düzgün əlavə edilməməsidir.
 
