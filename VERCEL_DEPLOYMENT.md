@@ -27,6 +27,11 @@ Backend artıq `*.vercel.app` preview domenlərini avtomatik qəbul edir. Buna
 görə frontend üçün yeni Vercel preview domeni yarandıqda backend kodunda
 yenidən CORS domeni əlavə etməyə ehtiyac yoxdur.
 
+Frontend production build-i artıq avtomatik olaraq `/api` istifadə edir.
+`frontend/vercel.json` həmin yolu backend domeninə proxy edir. Buna görə
+browser backend domeninə birbaşa sorğu göndərmir və frontend-backend arasında
+CORS problemi yaranmır.
+
 Əgər artıq yaratdığınız `booki-project` Vercel layihəsində Root Directory
 repository root (`./`) olaraq qalırsa, root `vercel.json` da işləyəcək. Bu
 halda aşağıdakı dəyişiklikləri GitHub-a göndərdikdən sonra həmin deployment-i
