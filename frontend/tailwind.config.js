@@ -10,8 +10,8 @@ export default {
         gray: '#808080'
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['Georgia', 'serif']
+        sans: ['Roboto Condensed', 'Arial', 'sans-serif'],
+        display: ['Bodoni Moda', 'Georgia', 'serif']
       }
     }
   },
