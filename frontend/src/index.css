@@ -389,6 +389,23 @@ html.dark .shadow-xl {
   background: #f1f1f1;
 }
 
+.homepage-book-card img {
+  background: #f1f1f1;
+}
+
+html.dark .homepage-book-card {
+  border-color: #3a3a3a;
+  background: #1f1f1f;
+}
+
+html.dark .homepage-book-card:hover {
+  border-color: #ffffff;
+}
+
+html.dark .homepage-book-card strong {
+  color: #ffffff;
+}
+
 @media (max-width: 639px) {
   .announcement-bar {
     min-height: 25px;
