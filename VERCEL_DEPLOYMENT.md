@@ -4,6 +4,25 @@ Frontend və backend iki ayrı Vercel layihəsi kimi deploy edilməlidir. Bu yan
 React Router route-larında yaranan 404 problemini aradan qaldırır və deploy
 ayarlarını sadələşdirir.
 
+Əgər frontend artıq açılır, amma səhifədə `Məlumatları yükləmək mümkün olmadı`
+bildirişi görünürsə, frontend-in `VITE_API_URL` dəyişəni hələ `/api` və ya
+lokal `http://localhost:5001/api` ünvanını göstərir. Backend ayrıca deploy
+edilməli, sonra onun real Vercel URL-i frontend-in Environment Variables
+bölməsinə yazılmalıdır.
+
+Hazırkı layihə domenləri:
+
+```text
+Backend:  https://booki-project-oftz.vercel.app
+Frontend: https://booki-project-sq4p.vercel.app
+```
+
+Bu domenlər üçün istifadə ediləcək frontend API ünvanı:
+
+```text
+VITE_API_URL=https://booki-project-oftz.vercel.app/api
+```
+
 Əgər artıq yaratdığınız `booki-project` Vercel layihəsində Root Directory
 repository root (`./`) olaraq qalırsa, root `vercel.json` da işləyəcək. Bu
 halda aşağıdakı dəyişiklikləri GitHub-a göndərdikdən sonra həmin deployment-i
@@ -42,7 +61,7 @@ EMAIL_USER=...
 EMAIL_PASS=...
 EMAIL_HOST=smtp.gmail.com
 EMAIL_PORT=587
-CLIENT_URL=https://FRONTEND-DOMENINIZ.vercel.app
+CLIENT_URL=https://booki-project-sq4p.vercel.app
 NODE_ENV=production
 ```
 
@@ -54,6 +73,10 @@ https://BACKEND-DOMENINIZ.vercel.app/
 
 `BookStore API is running` cavabını görməlisiniz.
 
+Bu URL-də 404 görürsünüzsə, Vercel backend layihəsinin **Root Directory**
+dəyərini `backend` edin və `backend/vercel.json` faylının GitHub-a push
+edildiyini yoxlayın. Backend layihəsində **Redeploy** edin.
+
 ## 2. Frontend layihəsini deploy etmək
 
 Eyni GitHub repository-sini Vercel-də ikinci dəfə import edin. Bu dəfə
@@ -64,10 +87,11 @@ olmalıdır.
 Frontend layihəsinin Environment Variables bölməsinə əlavə edin:
 
 ```text
-VITE_API_URL=https://BACKEND-DOMENINIZ.vercel.app/api
+VITE_API_URL=https://booki-project-oftz.vercel.app/api
 ```
 
-`/api` dəyərini burada istifadə etməyin, çünki frontend və backend ayrı
+`/api` və `http://localhost:5001/api` dəyərlərini burada istifadə etməyin,
+çünki frontend və backend ayrı
 Vercel layihələridir. `/api` yalnız eyni domen altında reverse proxy
 qurulduqda işləyir.
 
