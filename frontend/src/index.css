@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   color: #000000;
   background: #ffffff;
   font-synthesis: none;
@@ -29,15 +29,47 @@ body {
   }
 
   .button {
-    @apply inline-flex items-center gap-2 rounded-xl bg-black px-5 py-3 font-semibold text-white transition hover:bg-[#808080] focus:outline-none focus:ring-4 focus:ring-[#808080]/30 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center gap-2 rounded-none bg-black px-5 py-3 text-sm font-medium uppercase tracking-[.04em] text-white transition hover:bg-[#333333] focus:outline-none focus:ring-4 focus:ring-[#808080]/30 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .button-outline {
-    @apply inline-flex items-center gap-2 rounded-xl border border-black px-5 py-3 font-semibold text-black transition hover:bg-black hover:text-white;
+    @apply inline-flex items-center gap-2 rounded-none border border-black px-5 py-3 text-sm font-medium uppercase tracking-[.04em] text-black transition hover:bg-black hover:text-white;
   }
 
   .icon-button {
-    @apply grid min-h-10 min-w-10 place-items-center rounded-xl text-[#808080] transition hover:bg-white hover:text-black;
+    @apply grid min-h-10 min-w-10 place-items-center rounded-none text-[#444444] transition hover:text-black;
+  }
+
+  .announcement-bar {
+    background: #f2363d;
+    color: white;
+    font-size: 10px;
+    letter-spacing: .05em;
+    min-height: 28px;
+    display: grid;
+    place-items: center;
+    text-transform: uppercase;
+  }
+
+  .site-header {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .05);
+  }
+
+  .brand-icon {
+    display: grid;
+    min-height: 38px;
+    min-width: 38px;
+    place-items: center;
+    color: #222;
+    transition: color .2s;
+  }
+
+  .brand-icon:hover {
+    color: #f2363d;
+  }
+
+  .category-nav {
+    background: #fff;
   }
 
   .badge {
@@ -59,7 +91,7 @@ body {
 
 .hero-pattern {
   background-color: #ffffff;
-  background-image: radial-gradient(circle at 80% 20%, rgba(0, 0, 0, .06), transparent 30%), linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+  background-image: linear-gradient(135deg, #ffffff 0%, #f7f7f7 100%);
 }
 
 html.dark {
