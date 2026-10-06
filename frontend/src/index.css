@@ -115,6 +115,33 @@ html.dark .bg-cream {
   background-color: #1f1f1f;
 }
 
+html.dark .site-header,
+html.dark .category-nav,
+html.dark .nav-dropdown {
+  background-color: #1f1f1f;
+}
+
+html.dark .site-header .text-black,
+html.dark .site-header .brand-icon,
+html.dark .site-header .icon-button,
+html.dark .site-header .font-display {
+  color: #ffffff;
+}
+
+html.dark .nav-dropdown {
+  border-color: #3a3a3a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+}
+
+html.dark .nav-dropdown a {
+  color: #d0d0d0;
+}
+
+html.dark .nav-dropdown a:hover {
+  background-color: #2a2a2a;
+  color: #ffffff;
+}
+
 html.dark .bg-slate-100 {
   background-color: #2a2a2a;
 }
