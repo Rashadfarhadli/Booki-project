@@ -7,7 +7,7 @@ import { useTheme } from '../context/ThemeContext';
 
 export default function Navbar({ onSearch }) {
   const { user, isAuthenticated, logout } = useAuth();
-  const { count, clearCart } = useCart(); // Eğer clearCart varsa burada çağırabilirsiniz
+  const { count, clearCart } = useCart();
   const { darkMode, toggleTheme } = useTheme();
   const [pagesOpen, setPagesOpen] = useState(false);
   const navigate = useNavigate();
@@ -15,7 +15,7 @@ export default function Navbar({ onSearch }) {
 
   const signOut = () => { 
     logout(); 
-    if (clearCart) clearCart(); // Çıkış yapıldığında sepet verisini de sıfırlar
+    if (clearCart) clearCart(); 
     navigate('/'); 
   };
 
@@ -24,8 +24,9 @@ export default function Navbar({ onSearch }) {
       <div className="announcement-bar">Booki-də seçilmiş kitablar və rahat alış-veriş</div>
       <div className="container relative flex h-[68px] items-center justify-between gap-4">
         
-        {/* SOL TARAF: Sadece Tema Butonu */}
+        {/* ================= SOL TARAF ================= */}
         <div className="flex items-center gap-1">
+          {/* Dark Mode Butonu (Hem Mobil hem Desktop) */}
           <button 
             className="brand-icon" 
             onClick={toggleTheme} 
@@ -34,9 +35,21 @@ export default function Navbar({ onSearch }) {
           >
             {darkMode ? <Sun size={20} /> : <Moon size={20} />}
           </button>
+
+          {/* MOBİL: Search İkonu (Her zaman solda) */}
+          <button className="brand-icon md:hidden" onClick={onSearch} aria-label="Axtarış">
+            <Search size={19} />
+          </button>
+
+          {/* MOBİL & LOGIN OLANDA: Favori İkonu (Solda 3. İkon olarak eklenir) */}
+          {isAuthenticated && (
+            <Link to="/favorites" className="icon-button md:hidden" aria-label="Seçilmişlər">
+              <Heart size={19} />
+            </Link>
+          )}
         </div>
 
-        {/* ORTA: Logo ve Menü */}
+        {/* ================= ORTA TARAF (BOOKİ LOGOSU & MENÜ) ================= */}
         <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
           <button 
             type="button" 
@@ -64,25 +77,34 @@ export default function Navbar({ onSearch }) {
           )}
         </div>
 
-        {/* SAĞ TARAF */}
+        {/* ================= SAĞ TARAF ================= */}
         <div className="flex items-center gap-1">
-          {/* Arama ikonu orijinal yerinde (Sağ tarafta) kaldı */}
-          <button className="brand-icon" onClick={onSearch} aria-label="Axtarış">
+          {/* DESKTOP: Search İkonu (Orijinal yerinde) */}
+          <button className="brand-icon hidden md:flex" onClick={onSearch} aria-label="Axtarış">
             <Search size={19} />
           </button>
 
-          {/* Favori ikonu */}
-          <Link to="/favorites" className="icon-button" aria-label="Seçilmişlər">
+          {/* DESKTOP: Favori İkonu (Orijinal yerinde) */}
+          <Link to="/favorites" className="icon-button hidden md:grid" aria-label="Seçilmişlər">
             <Heart size={19} />
           </Link>
 
-          {/* Sepet ikonu: Bildirim sayısı sadece giriş yapıldığında (isAuthenticated) gösterilir */}
-          <Link to="/cart" className="icon-button relative" aria-label="Səbət">
+          {/* MOBİL & LOGIN OLMADIKDA: Favori İkonu (Sağda görünür) */}
+          {!isAuthenticated && (
+            <Link to="/favorites" className="icon-button md:hidden" aria-label="Seçilmişlər">
+              <Heart size={19} />
+            </Link>
+          )}
+
+          {/* SEPET İKONU: 
+              - Desktop: Orijinal hali
+              - Mobil: Sadece Login olunduğunda sağda yer alır (Sağdaki 1. ikon) */}
+          <Link to="/cart" className={`icon-button relative ${!isAuthenticated ? 'hidden md:grid' : ''}`} aria-label="Səbət">
             <ShoppingBag size={19} />
             {isAuthenticated && count > 0 && <span className="badge">{count}</span>}
           </Link>
 
-          {/* Kullanıcı Durumu (Auth) */}
+          {/* AUTHENTICATION İKONLARI */}
           {isAuthenticated ? (
             <div className="flex items-center gap-1">
               {user?.role !== 'admin' && (
@@ -90,16 +112,18 @@ export default function Navbar({ onSearch }) {
                   <ClipboardList size={18} />
                 </Link>
               )}
+              {/* MOBİL & DESKTOP: Profil (Sağdaki 2. ikon) */}
               <Link to="/profile" className="icon-button" aria-label="Profil" title={user?.firstName || 'Profil'}>
                 <UserRound size={18} />
               </Link>
+              {/* MOBİL & DESKTOP: Çıkış (Sağdaki 3. ikon) */}
               <button className="icon-button" onClick={signOut} aria-label="Çıxış" title="Çıxış">
                 <LogOut size={18} />
               </button>
             </div>
           ) : (
             <>
-              {/* Desktop Giriş / Kayıt */}
+              {/* Desktop Giriş / Kayıt Butonları */}
               <div className="hidden gap-2 md:flex">
                 <Link className="button-outline !px-4 !py-2 text-xs" to="/login">Giriş</Link>
                 <Link className="button !px-4 !py-2 text-xs" to="/register">Qeydiyyat</Link>
