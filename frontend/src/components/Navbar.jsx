@@ -7,19 +7,24 @@ import { useTheme } from '../context/ThemeContext';
 
 export default function Navbar({ onSearch }) {
   const { user, isAuthenticated, logout } = useAuth();
-  const { count } = useCart();
+  const { count, clearCart } = useCart(); // Eğer clearCart varsa burada çağırabilirsiniz
   const { darkMode, toggleTheme } = useTheme();
   const [pagesOpen, setPagesOpen] = useState(false);
   const navigate = useNavigate();
   const links = [['Ana səhifə', '/'], ['Haqqımızda', '/about'], ['Kitablar', '/products'], ['Əlaqə', '/contact']];
-  const signOut = () => { logout(); navigate('/'); };
+
+  const signOut = () => { 
+    logout(); 
+    if (clearCart) clearCart(); // Çıkış yapıldığında sepet verisini de sıfırlar
+    navigate('/'); 
+  };
 
   return (
     <header className="site-header sticky top-0 z-40 bg-white">
       <div className="announcement-bar">Booki-də seçilmiş kitablar və rahat alış-veriş</div>
       <div className="container relative flex h-[68px] items-center justify-between gap-4">
         
-        {/* Sol tərəf: Tema düyməsi və Mobildə Axtarış ikonu */}
+        {/* SOL TARAF: Sadece Tema Butonu */}
         <div className="flex items-center gap-1">
           <button 
             className="brand-icon" 
@@ -29,14 +34,9 @@ export default function Navbar({ onSearch }) {
           >
             {darkMode ? <Sun size={20} /> : <Moon size={20} />}
           </button>
-
-          {/* Yalnız mobil ekranda solda görünən axtarış ikonu */}
-          <button className="brand-icon md:hidden" onClick={onSearch} aria-label="Axtarış">
-            <Search size={19} />
-          </button>
         </div>
 
-        {/* Mərkəz: Brend & Menyular */}
+        {/* ORTA: Logo ve Menü */}
         <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
           <button 
             type="button" 
@@ -64,20 +64,25 @@ export default function Navbar({ onSearch }) {
           )}
         </div>
 
-        {/* Sağ tərəf: İkonlar və İdarəetmə */}
+        {/* SAĞ TARAF */}
         <div className="flex items-center gap-1">
-          {/* Yalnız desktop-da (md və daha böyük) sağda görünən axtarış ikonu */}
-          <button className="brand-icon hidden md:flex" onClick={onSearch} aria-label="Axtarış">
+          {/* Arama ikonu orijinal yerinde (Sağ tarafta) kaldı */}
+          <button className="brand-icon" onClick={onSearch} aria-label="Axtarış">
             <Search size={19} />
           </button>
 
-          <Link to="/favorites" className="icon-button hidden sm:grid" aria-label="Seçilmişlər"><Heart size={19} /></Link>
-          <Link to="/cart" className="icon-button relative" aria-label="Səbət">
-            <ShoppingBag size={19} />
-            {count > 0 && <span className="badge">{count}</span>}
+          {/* Favori ikonu */}
+          <Link to="/favorites" className="icon-button" aria-label="Seçilmişlər">
+            <Heart size={19} />
           </Link>
 
-          {/* Authentication hissəsi */}
+          {/* Sepet ikonu: Bildirim sayısı sadece giriş yapıldığında (isAuthenticated) gösterilir */}
+          <Link to="/cart" className="icon-button relative" aria-label="Səbət">
+            <ShoppingBag size={19} />
+            {isAuthenticated && count > 0 && <span className="badge">{count}</span>}
+          </Link>
+
+          {/* Kullanıcı Durumu (Auth) */}
           {isAuthenticated ? (
             <div className="flex items-center gap-1">
               {user?.role !== 'admin' && (
@@ -94,12 +99,12 @@ export default function Navbar({ onSearch }) {
             </div>
           ) : (
             <>
-              {/* Böyük ekranlarda düymələr */}
+              {/* Desktop Giriş / Kayıt */}
               <div className="hidden gap-2 md:flex">
                 <Link className="button-outline !px-4 !py-2 text-xs" to="/login">Giriş</Link>
                 <Link className="button !px-4 !py-2 text-xs" to="/register">Qeydiyyat</Link>
               </div>
-              {/* Mobil ekranlar üçün Login ikonu */}
+              {/* Mobil Giriş İkonu */}
               <Link to="/login" className="icon-button md:hidden" aria-label="Giriş" title="Giriş">
                 <UserRound size={18} />
               </Link>
