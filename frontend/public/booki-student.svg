@@ -1,6 +1,43 @@
   <svg id="student" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 385">
-    <circle class="circle" style="display:none;" id="BG" opacity="0.2" cx="200.011" cy="208" r="157.657"/>
-    <circle class="circle" style="display:none;" id="dashed" opacity="0.15" fill="none" stroke="#FFFFFF" stroke-width="1.9028" stroke-miterlimit="10" stroke-dasharray="6.5548" cx="200.333" cy="208" r="176.666"/>
+    <style>
+      #stud_whole {
+        transform-box: fill-box;
+        transform-origin: center bottom;
+        animation: student-float 4.5s ease-in-out infinite;
+      }
+      .eye {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: blink 5.5s ease-in-out infinite;
+      }
+      .eye:nth-of-type(2) {
+        animation-delay: .08s;
+      }
+      .reflection {
+        animation: reflection 3.5s ease-in-out infinite;
+      }
+      #dashed {
+        transform-origin: 200px 208px;
+        animation: orbit 18s linear infinite;
+      }
+      @keyframes student-float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-7px) rotate(1deg); }
+      }
+      @keyframes blink {
+        0%, 43%, 47%, 100% { transform: scaleY(1); }
+        45% { transform: scaleY(.08); }
+      }
+      @keyframes reflection {
+        0%, 100% { opacity: .18; transform: translateX(0); }
+        50% { opacity: .45; transform: translateX(10px); }
+      }
+      @keyframes orbit {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+    <circle class="circle" id="BG" opacity="0.2" fill="#9ca3af" cx="200.011" cy="208" r="157.657"/>
+    <circle class="circle" id="dashed" opacity="0.3" fill="none" stroke="#9ca3af" stroke-width="1.9028" stroke-miterlimit="10" stroke-dasharray="6.5548" cx="200.333" cy="208" r="176.666"/>
     <g id="stud_whole" style="display:block;">
       <g id="stud_body">
         <path fill="#FFFFFF" d="M300,323v-9.401C300,268.536,255.131,232,200.241,232h-1.482
