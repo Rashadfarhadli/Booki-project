@@ -18,6 +18,7 @@ import AdminPage from './pages/AdminPage';
 import ProductCard from './components/ProductCard';
 import HeroIllustration from './components/HeroIllustration';
 import { orderStatusLabels, translateMessage } from './utils/messages';
+import ReadingBanner from './components/ReadingBanner';
 
 const fallbackImage = 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=900';
 const fieldClass = 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-ink focus:ring-4 focus:ring-slate-300/10';
@@ -80,9 +81,56 @@ function RecommendationSection({ books, categories }) {
 }
 
 function Home() {
-  const [books, setBooks] = useState([]); const [categories, setCategories] = useState([]); const { favorites, toggleFavorite } = useFavorites();
-  useEffect(() => { Promise.all([getBooks({ limit: 24, sort: 'newest' }), getCategories()]).then(([bookData, cats]) => { setBooks(bookData.books || []); setCategories(cats || []); }).catch(() => toast.error('Məlumatları yükləmək mümkün olmadı.')); }, []);
-  return <><section className="hero-pattern overflow-hidden"><div className="container grid min-h-[380px] items-center gap-8 py-10 lg:grid-cols-[1.1fr_.9fr]"><motion.div initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }}><p className="mb-4 text-[11px] font-medium uppercase tracking-[.22em] text-[#f2363d]">Booki seçimi</p><h1 className="max-w-2xl font-display text-5xl font-normal leading-[.98] tracking-tight md:text-7xl">Sizinlə qalan <span className="text-[#f2363d]">hekayələr.</span></h1><p className="mt-5 max-w-lg text-base leading-7 text-slate-600">Növbəti böyük macəranızı, yeni fikrinizi və ya sakit axşamınızı Booki-də tapın.</p><div className="mt-7 flex flex-wrap gap-3"><Link to="/products" className="button">Kitabları kəşf et <ArrowRight size={17} /></Link><Link to="/about" className="button-outline">Booki haqqında</Link></div></motion.div><motion.div initial={{ opacity: 0, scale: .9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: .15 }} className="hero-avatar relative mx-auto w-full max-w-md"><div className="hero-avatar-circle" /><HeroIllustration /><span className="hero-avatar-label">Kitab sevənlər üçün</span></motion.div></div></section><section className="container py-20"><SectionHeading eyebrow="Redaktorun seçimi" title="İlk səhifədən maraqlı" link="/products" /><ProductGrid books={books.slice(0, 4)} favorites={favorites} toggleFavorite={toggleFavorite} /></section><AffordableBooks books={books} /><RecommendationSection books={books} categories={categories} /></>;
+  const [books, setBooks] = useState([]); 
+  const [categories, setCategories] = useState([]); 
+  const { favorites, toggleFavorite } = useFavorites();
+
+  useEffect(() => { 
+    Promise.all([getBooks({ limit: 24, sort: 'newest' }), getCategories()])
+      .then(([bookData, cats]) => { 
+        setBooks(bookData.books || []); 
+        setCategories(cats || []); 
+      })
+      .catch(() => toast.error('Məlumatları yükləmək mümkün olmadı.')); 
+  }, []);
+
+  return (
+    <>
+      <section className="hero-pattern overflow-hidden">
+        <div className="container grid min-h-[380px] items-center gap-8 py-10 lg:grid-cols-[1.1fr_.9fr]">
+          <motion.div initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }}>
+            <p className="mb-4 text-[11px] font-medium uppercase tracking-[.22em] text-[#f2363d]">Booki seçimi</p>
+            <h1 className="max-w-2xl font-display text-5xl font-normal leading-[.98] tracking-tight md:text-7xl">
+              Sizinlə qalan <span className="text-[#f2363d]">hekayələr.</span>
+            </h1>
+            <p className="mt-5 max-w-lg text-base leading-7 text-slate-600">
+              Növbəti böyük macəranızı, yeni fikrinizi və ya sakit axşamınızı Booki-də tapın.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link to="/products" className="button">Kitabları kəşf et <ArrowRight size={17} /></Link>
+              <Link to="/about" className="button-outline">Booki haqqında</Link>
+            </div>
+          </motion.div>
+          <motion.div initial={{ opacity: 0, scale: .9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: .15 }} className="hero-avatar relative mx-auto w-full max-w-md">
+            <div className="hero-avatar-circle" />
+            <HeroIllustration />
+            <span className="hero-avatar-label">Kitab sevənlər üçün</span>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* YENİ ƏLAVƏ EDİLƏN BANNER COMPONENTİ */}
+
+      <section className="container py-20">
+        <SectionHeading eyebrow="Redaktorun seçimi" title="İlk səhifədən maraqlı" link="/products" />
+        <ProductGrid books={books.slice(0, 4)} favorites={favorites} toggleFavorite={toggleFavorite} />
+      </section>
+      <ReadingBanner />
+
+      <AffordableBooks books={books} />
+      <RecommendationSection books={books} categories={categories} />
+    </>
+  );
 }
 
 function Products() {
